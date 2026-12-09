@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://arun5123.github.io/annachi-maavu/sitemap.xml
+Sitemap: https://annachimaavu.github.io/sitemap.xml
