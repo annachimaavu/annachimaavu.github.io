@@ -237,15 +237,15 @@
   }
   .tagline { margin-top: 18px; font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--ink); }
   .lede { margin-top: 4px; font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 700; }
-  .lede strong { color: var(--kumkum); white-space: nowrap; }
+  .lede strong { color: #8A0D12; white-space: nowrap; } /* darker kumkum: 5.5:1 on the yellow board at small sizes */
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
   .board .btn-call { background: transparent; }
   .board .btn-call:hover { background: var(--ink); }
   .board-note { margin-top: 18px; font-size: .98rem; color: var(--ink); }
-  .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .95rem; font-weight: 700; }
+  .status { display: flex; align-items: center; gap: 8px; min-height: 1.7em; margin-top: 10px; font-size: .95rem; font-weight: 700; } /* space reserved: no layout shift when the script fills it */
   .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-2); }
   .status.is-open::before { background: var(--leaf-2); box-shadow: 0 0 0 3px rgba(20, 83, 45, .25); }
-  .status:empty { display: none; }
+  .status:empty::before { visibility: hidden; }
 
   /* ── Generic section ── */
   .section { padding: clamp(56px, 8vw, 104px) 0; }
@@ -498,7 +498,7 @@
       <article class="taste" id="idli">
         <button class="zoom" type="button" data-full="assets/idli-fresh-1100.webp" aria-label="படத்தைப் பெரிதாகப் பார்க்க" data-i18n-aria="zoom">
         <picture>
-          <source type="image/webp" srcset="assets/idli-fresh-640.webp 640w, assets/idli-fresh-1100.webp 1100w" sizes="(min-width: 1120px) 600px, (min-width: 761px) 54vw, 100vw">
+          <source type="image/webp" srcset="assets/idli-fresh-640.webp 640w, assets/idli-fresh-800.webp 800w, assets/idli-fresh-1100.webp 1100w" sizes="(min-width: 1120px) 600px, (min-width: 761px) 54vw, 100vw">
           <img src="assets/idli-fresh.jpg" width="1100" height="825" loading="lazy" decoding="async"
                alt="ஆவி பறக்கும் பஞ்சு போன்ற இட்லி - அண்ணாச்சி மாவு திண்டுக்கல் | Soft steaming idli made with Annachi Maavu Dindigul">
         </picture>
@@ -511,7 +511,7 @@
       <article class="taste" id="dosa">
         <button class="zoom" type="button" data-full="assets/dosa-crispy-1100.webp" aria-label="படத்தைப் பெரிதாகப் பார்க்க" data-i18n-aria="zoom">
         <picture>
-          <source type="image/webp" srcset="assets/dosa-crispy-640.webp 640w, assets/dosa-crispy-1100.webp 1100w" sizes="(min-width: 1120px) 600px, (min-width: 761px) 54vw, 100vw">
+          <source type="image/webp" srcset="assets/dosa-crispy-640.webp 640w, assets/dosa-crispy-800.webp 800w, assets/dosa-crispy-1100.webp 1100w" sizes="(min-width: 1120px) 600px, (min-width: 761px) 54vw, 100vw">
           <img src="assets/dosa-crispy.jpg" width="1100" height="825" loading="lazy" decoding="async"
                alt="தங்க நிற மொறுமொறு தோசை - அண்ணாச்சி மாவு திண்டுக்கல் | Crispy golden dosa made with Annachi Maavu Dindigul">
         </picture>
