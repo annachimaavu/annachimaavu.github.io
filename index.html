@@ -307,12 +307,21 @@
   .example { margin-bottom: 22px; color: var(--ink-2); }
   .example strong { color: var(--ink); }
 
+  /* Custom grinding notice */
+  .grind-box { margin-top: clamp(36px, 5vw, 56px); padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 32px); background: #fff; border: 1px solid var(--steel); border-left: 6px solid var(--leaf); max-width: 52rem; }
+  .grind-box h3 { font-size: clamp(1.45rem, 3vw, 1.9rem); color: var(--leaf); }
+  .grind-box h3 small { font-size: .55em; font-weight: 600; color: var(--ink-2); font-variation-settings: "wdth" 100; }
+  .grind-box p { margin-top: 8px; font-size: 1.08rem; max-width: 60ch; }
+
   /* Bulk: banana-leaf band */
   .bulk { background: var(--leaf); color: #F3F6F1; padding: clamp(56px, 8vw, 96px) 0; }
   .bulk-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 56px; align-items: end; }
   .bulk h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); max-width: 22ch; color: #fff; }
   .bulk h2 .en { display: block; margin-top: 8px; font-size: .5em; color: var(--board); font-variation-settings: "wdth" 100; font-weight: 700; }
   .bulk p { margin-top: 14px; max-width: 46ch; font-size: 1.08rem; color: rgba(243, 246, 241, .9); }
+  .bulk-points { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; max-width: 52ch; }
+  .bulk-points li { padding-left: 16px; border-left: 3px solid var(--board); color: rgba(243, 246, 241, .92); }
+  .bulk-points strong { color: #fff; }
   .bulk-actions { display: flex; flex-direction: column; gap: 10px; }
 
   /* Shop */
@@ -623,6 +632,11 @@
           </a>
         </div>
       </div>
+
+      <aside class="grind-box" aria-labelledby="grind-title">
+        <h3 id="grind-title"><span data-i18n="grindTitle">மாவு அரைத்தும் தரப்படும்</span> <small data-i18n="grindSub">(Custom Grinding)</small></h3>
+        <p data-i18n="grindText">உங்கள் வீட்டு அரிசி, உளுந்து கொண்டு வந்தாலும் சுத்தமாகவும் பக்குவமாகவும் ஆட்டாங்கல்லில் அரைத்துத் தரப்படும். விசேஷங்கள் மற்றும் தினசரி தேவைக்கு கூலிக்கு அரைத்துத் தருகிறோம்.</p>
+      </aside>
     </div>
   </section>
 
@@ -635,6 +649,10 @@
           <span class="en" data-i18n="bulkSub">Bulk &amp; Function Orders Accepted</span>
         </h2>
         <p data-i18n="bulkText">கல்யாணம், வீட்டு விசேஷம், கோயில் திருவிழா, கேட்டரிங் என எதுவானாலும், தேவையான அளவையும் தேதியையும் முன்கூட்டியே சொன்னால் சரியான நேரத்தில் ஃப்ரெஷ்ஷாக அரைத்துத் தருவோம்.</p>
+        <ul class="bulk-points">
+          <li data-i18n="bulkP1"><strong>முன்பதிவு:</strong> விசேஷங்களுக்கு 1 அல்லது 2 நாட்களுக்கு முன்பே ஆர்டர் தெரிவிக்கவும்.</li>
+          <li data-i18n="bulkP2"><strong>பேக்கிங்:</strong> தேவைக்கேற்ப 1 கிலோ பாக்கெட்டுகளாகவோ அல்லது மொத்த கேன்களிலோ (Bulk Containers) வழங்கப்படும்.</li>
+        </ul>
       </div>
       <div class="bulk-actions">
         <a class="btn btn-rice" href="https://wa.me/919994646263?text=வணக்கம்%20அண்ணாச்சி%20மாவு%2C%20விசேஷ%20%2F%20மொத்த%20ஆர்டர்%20விவரம்%20அறிய%20விரும்புகிறேன்." target="_blank" rel="noopener">
@@ -688,8 +706,8 @@
         <div>
           <p class="open7" data-i18n="open7">வாரம் 7 நாளும் திறந்திருக்கும்</p>
           <table class="hours">
-            <tr><th scope="row" data-i18n="morning">காலை</th><td data-i18n="mTime">6:00 – 10:00</td></tr>
-            <tr><th scope="row" data-i18n="evening">மாலை</th><td data-i18n="eTime">6:00 – 10:00</td></tr>
+            <tr><th scope="row" data-i18n="morning">காலை</th><td data-i18n="mTime">6:00 AM – 10:00 AM</td></tr>
+            <tr><th scope="row" data-i18n="evening">மாலை</th><td data-i18n="eTime">6:00 PM – 10:00 PM</td></tr>
           </table>
           <ul class="info">
             <li>
@@ -817,6 +835,10 @@
     bulkSub: "கல்யாணம், திருவிழா, விசேஷங்கள், ஹோட்டல்கள்",
     bulkText: "Weddings, family functions, temple festivals or catering: tell us the quantity and date in advance and we'll have it freshly ground and ready on time.",
     bulkCta: "Enquire for Bulk Orders",
+    bulkP1: "<strong>Advance booking:</strong> For functions, please place your order 1 or 2 days in advance.",
+    bulkP2: "<strong>Packing:</strong> Supplied in 1 kg packets or in bulk containers, as you need.",
+    grindTitle: "Custom Batter Grinding Available", grindSub: "(மாவு அரைத்தும் தரப்படும்)",
+    grindText: "Bring your own rice and urad dal, and we will hygienically stone-grind it to your exact consistency for daily use or functions.",
     faqTitle: "Frequently asked questions",
     fq1: "Where is the Annachi Maavu shop in Dindigul?", fa1: "49/0, Mengles Road, opposite the Old EB Office, near Mangalam Towers, Dindigul – 624003. Search \"Annachi Maavu\" on Google Maps to find the shop.",
     fq2: "How much does 1 kg of idli dosa batter cost?", fa2: "A 1 kg packet of Annachi idli dosa batter costs ₹40.",
