@@ -1,0 +1,35 @@
+name: Notify Bing & Yahoo via IndexNow
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '.github/workflows/**'
+      - '*.md'
+  workflow_dispatch:
+
+jobs:
+  ping-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages deployment to propagate
+        run: sleep 75
+
+      - name: Submit URL to IndexNow API (Bing, Yahoo, DuckDuckGo)
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "annachimaavu.github.io",
+              "key": "a8f9c2e4b1d74093a6e2f5c8b1d4e790",
+              "keyLocation": "https://annachimaavu.github.io/a8f9c2e4b1d74093a6e2f5c8b1d4e790.txt",
+              "urlList": [
+                "https://annachimaavu.github.io/"
+              ]
+            }')
+          echo "IndexNow HTTP Status: $STATUS"
+          if [ "$STATUS" != "200" ] && [ "$STATUS" != "202" ]; then
+            echo "IndexNow ping failed with status $STATUS"
+            exit 1
+          fi
